@@ -1,0 +1,5 @@
+[
+    {"name": "AirPods Pro", "price": 199, "discount": 25},
+    {"name": "Samsung 55\" TV", "price": 549, "discount": 30},
+    {"name": "Nike Air Max", "price": 89, "discount": 35}
+]
