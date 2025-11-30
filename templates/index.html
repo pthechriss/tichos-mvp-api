@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tichos – Discount Deals</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .controls {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button#btn-all {
+            background-color: #007bff;
+            color: white;
+        }
+        button#btn-high {
+            background-color: #28a745;
+            color: white;
+        }
+        button#btn-search {
+            background-color: #ff9800;
+            color: white;
+        }
+        input[type="number"] {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            width: 120px;
+        }
+        #deals {
+            max-width: 600px;
+            margin: 0 auto;
+            list-style: none;
+            padding: 0;
+        }
+        .deal-card {
+            background: white;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 4px rgba(0,0,0,0.1);
+        }
+        .deal-title {
+            font-weight: bold;
+        }
+        .deal-meta {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tichos – Discount Deals</h1>
+
+    <div class="controls">
+        <button id="btn-all">All Deals</button>
+        <button id="btn-high">High Discounts (≥ 30%)</button>
+
+        <input id="min-discount" type="number" placeholder="Min %" min="0">
+        <button id="btn-search">Search</button>
+    </div>
+
+    <ul id="deals"></ul>
+
+    <script>
+        async function loadDeals(endpoint) {
+            try {
+                const response = await fetch(endpoint);
+                const deals = await response.json();
+
+                const list = document.getElementById('deals');
+                list.innerHTML = '';
+
+                if (deals.length === 0) {
+                    const li = document.createElement('li');
+                    li.textContent = 'No deals found for this filter.';
+                    list.appendChild(li);
+                    return;
+                }
+
+                deals.forEach(deal => {
+                    const li = document.createElement('li');
+                    li.className = 'deal-card';
+                    li.innerHTML = `
+                        <div class="deal-title">${deal.name}</div>
+                        <div class="deal-meta">
+                            Price: €${deal.price} – Discount: ${deal.discount}%
+                        </div>
+                    `;
+                    list.appendChild(li);
+                });
+            } catch (err) {
+                console.error(err);
+                alert('Error loading deals');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carica tutti i deals all'inizio
+            loadDeals('/deals');
+
+            document.getElementById('btn-all')
+                .addEventListener('click', () => loadDeals('/deals'));
+
+            document.getElementById('btn-high')
+                .addEventListener('click', () => loadDeals('/deals/high'));
+
+            document.getElementById('btn-search')
+                .addEventListener('click', () => {
+                    const input = document.getElementById('min-discount');
+                    const value = input.value;
+
+                    // Se non ha scritto niente, usiamo 0
+                    const min = value === '' ? 0 : Number(value);
+
+                    // Costruiamo l'URL con query ?min=...
+                    const endpoint = `/deals/search?min=${min}`;
+
+                    loadDeals(endpoint);
+                });
+        });
+    </script>
+</body>
+</html>
