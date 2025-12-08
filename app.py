@@ -36,7 +36,6 @@ def get_high_deals():
 
 @app.route('/deals/search', methods=['GET'])
 def search_deals():
-    # Esempi di URL:
     # /deals/search
     # /deals/search?min=20
     # /deals/search?max=40
@@ -73,7 +72,6 @@ def search_deals_by_name():
     """
     query = request.args.get('query', default='', type=str).strip().lower()
 
-    # Se non c'è query, restituisco tutti i prodotti
     if query == '':
         return jsonify(discounted_products)
 
