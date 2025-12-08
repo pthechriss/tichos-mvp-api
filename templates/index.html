@@ -113,7 +113,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Carica tutti i deals all'inizio
+
             loadDeals('/deals');
 
             document.getElementById('btn-all')
@@ -127,10 +127,8 @@
                     const input = document.getElementById('min-discount');
                     const value = input.value;
 
-                    // Se non ha scritto niente, usiamo 0
                     const min = value === '' ? 0 : Number(value);
 
-                    // Costruiamo l'URL con query ?min=...
                     const endpoint = `/deals/search?min=${min}`;
 
                     loadDeals(endpoint);
